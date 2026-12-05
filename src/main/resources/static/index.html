@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Easy Video Downloader</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./downloader.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>Easy Video Downloader</h1>
+    <div class="panel">
+        <form id="url-form">
+            <label for="video-url">Video URL</label>
+            <div class="input-row">
+                <input id="video-url" type="url" placeholder="https://…" autocomplete="off" required>
+                <button type="submit">Find formats</button>
+            </div>
+        </form>
+        <form id="format-form" hidden>
+            <h2 id="formats-title">Available formats</h2>
+            <p id="selection-count" role="status">Select up to 2 formats.</p>
+            <div id="format-table" class="format-scroll" tabindex="0" aria-labelledby="formats-title">
+                <table aria-labelledby="formats-title">
+                    <thead><tr><th scope="col">Select</th><th scope="col" id="format-header"></th></tr></thead>
+                    <tbody id="format-rows"></tbody>
+                </table>
+            </div>
+            <div id="youtube-formats" class="youtube-formats" tabindex="0" aria-labelledby="formats-title" hidden></div>
+            <button id="format-submit" type="submit" disabled>Download</button>
+        </form>
+        <p id="status" role="status"></p>
+        <div id="progress-panel" hidden>
+            <progress id="progress" max="100" aria-label="Current download step"></progress>
+            <p id="progress-detail"></p>
+        </div>
+        <p id="request-error" role="alert"></p>
+    </div>
+    <section class="output-section" aria-label="CLI output">
+        <button id="output-toggle" class="secondary" type="button"
+                aria-expanded="false" aria-controls="output">View output</button>
+        <pre id="output" aria-label="CLI output" tabindex="0" hidden></pre>
+    </section>
+</main>
+</body>
+</html>

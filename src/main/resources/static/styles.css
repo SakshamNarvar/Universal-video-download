@@ -1,0 +1,142 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #2b2520;
+    background: #fbf8f2;
+    --border: #e5ddd0;
+    --accent: #a83c29;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 64rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+h1 { margin: 0 0 2rem; font: 400 clamp(2rem, 5vw, 2rem)/1.1 Georgia, serif; }
+[hidden] { display: none !important; }
+label { display: block; margin-bottom: .5rem; font-weight: 600; }
+
+.input-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+input, select, button { font: inherit; padding: .7rem .85rem; border-radius: .6rem; }
+input, select { min-width: 0; flex: 1 1 15rem; border: 1px solid var(--border); background: #fffdf8; }
+button { border: 0; background: var(--accent); color: white; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.panel {
+    padding: clamp(1rem, 3vw, 1.8rem);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: #fffdf8;
+}
+
+#status { margin: 1rem 0 0; font-weight: 600; }
+#request-error { color: #8e3021; }
+#status:empty, #request-error:empty, #progress-detail:empty { display: none; }
+#progress-panel { margin-top: .75rem; }
+progress { display: block; width: 100%; height: 1.25rem; accent-color: var(--accent); }
+#progress-detail { margin: .3rem 0 0; color: #665d52; font-variant-numeric: tabular-nums; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.output-section { margin-top: 1rem; }
+.secondary {
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+.secondary:hover { border-color: var(--accent); }
+.output-section pre { margin-top: .75rem; }
+pre {
+    min-height: 12rem;
+    max-height: 55vh;
+    overflow: auto;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    background: #fffdf8;
+    line-height: 1.5;
+}
+#formats-title { margin: 0 0 .4rem; font-size: 1.25rem; }
+#selection-count { margin: 0 0 1rem; }
+.format-scroll {
+    max-height: 55vh;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+}
+.format-scroll table { width: 100%; border-collapse: collapse; }
+.format-scroll th, .format-scroll td { padding: .4rem .65rem; text-align: left; }
+.format-scroll thead { background: #f5eee3; }
+.format-scroll tbody tr + tr { border-top: 1px solid var(--border); }
+.format-scroll tr[data-selected] { background: #f8eee5; }
+.format-line { white-space: pre; font: .85rem ui-monospace, Consolas, monospace; }
+.format-picker {
+    width: 6rem;
+    padding: .35rem .5rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--accent);
+}
+.format-picker[aria-pressed="true"] { background: var(--accent); color: white; }
+#format-submit { margin-top: 1rem; }
+.youtube-formats {
+    max-height: 60vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: .15rem .35rem .45rem .15rem;
+}
+.youtube-formats section + section { margin-top: 1.5rem; }
+.youtube-formats h3 {
+    margin: 0 0 .65rem;
+    color: #66574b;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.format-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .7rem;
+}
+.format-card {
+    min-width: 0;
+    padding: .85rem;
+    border: 1px solid var(--border);
+    border-radius: .85rem;
+    background: #fffdf8;
+}
+.format-card:hover { border-color: #c6b3a4; }
+.format-card[data-selected] {
+    border-color: var(--accent);
+    background: #fdf1ea;
+}
+.format-card header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.format-card h4 { margin: 0; font-size: 1rem; font-weight: 750; }
+.format-card .format-picker { flex: 0 0 auto; font-size: .84rem; }
+.format-card dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: .7rem 0 0;
+}
+.format-card dl > div {
+    display: flex;
+    align-items: baseline;
+    gap: .28rem;
+    max-width: 100%;
+    padding: .2rem .45rem;
+    border: 1px solid #ede3d7;
+    border-radius: .45rem;
+    background: #f8f2ea;
+    font-size: .76rem;
+}
+.format-card dt { color: #6b5b4f; }
+.format-card dd {
+    margin: 0;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.format-card p { margin: .5rem 0 0; color: #66574b; font-size: .8rem; }
